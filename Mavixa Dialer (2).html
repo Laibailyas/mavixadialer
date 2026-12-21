@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mavixa Dialer</title>
+<meta name="claude:search" content="Mavixa Dialer is a lead tracking dialer for cold calling teams. Log every call outcome, from no answer to meeting booked, keep notes and follow ups, import or export leads as CSV, and see pick up rate and conversation analytics. Similar to a lightweight sales CRM.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F3F9;--card:#fff;--soft:#F5F5FA;--ink:#0F0D2E;--mute:#686788;--blue:#3C2BFF;--bsoft:#E8E6FF;--lime:#BBFF2C;--red:#D93A40;--rsoft:#FCE8E9;--amber:#A66F00;--asoft:#FFF0C7;--ring:rgba(59,44,255,.35);--sh:0 1px 2px rgba(15,13,46,.04),0 14px 36px rgba(40,30,160,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.45 'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{display:grid;grid-template-columns:248px 1fr;height:100%}
+.rail{background:var(--blue);color:#fff;margin:14px 0 14px 14px;border-radius:28px;padding:28px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.brand{padding:0 10px 30px}.brand img{width:168px;display:block}
+.nav{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;color:rgba(255,255,255,.72);font-weight:500;text-align:left;width:100%;transition:.15s}
+.nav svg{width:20px;height:20px;flex:none}.nav:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav.on{background:#fff;color:var(--blue);font-weight:600}
+.snap{margin-top:auto;background:rgba(255,255,255,.12);border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.ring{position:relative;width:76px;height:76px;flex:none}.ring svg{width:100%;height:100%}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600}
+.snap .tx{font-size:13px;color:rgba(255,255,255,.78);line-height:1.35}.snap .tx b{color:#fff;font-weight:600}
+.snap input{width:54px;background:rgba(255,255,255,.18);border:0;border-radius:8px;padding:3px 6px;color:#fff;margin-left:4px;outline:none}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px}
+.view{display:none;flex:1;min-height:0}.view.on{display:flex}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:0 4px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
+.btn{padding:11px 18px;border-radius:14px;background:var(--soft);font-weight:600;transition:.15s}
+.btn:hover{background:var(--bsoft);color:var(--blue)}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{filter:brightness(1.12);color:#fff}
+.btn.dial{background:var(--lime);color:#0F0D2E;padding:14px 26px;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.dial:hover{background:var(--lime);color:#0F0D2E;filter:brightness(.94)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;text-decoration:none}.btn.ghost:hover{background:rgba(255,255,255,.28);color:#fff}
+.btn.danger{color:var(--red)}.btn.danger:hover{background:var(--rsoft);color:var(--red)}
+.split{display:grid;grid-template-columns:390px 1fr;gap:14px;flex:1;min-height:0;width:100%}
+.panel{background:var(--card);border-radius:28px;min-height:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh)}
+.tools{padding:20px 18px 8px;display:flex;flex-direction:column;gap:12px}
+.field,.in{width:100%;background:var(--soft);border:0;border-radius:14px;padding:13px 15px;outline:none}
+.field:focus,.in:focus,textarea:focus{box-shadow:0 0 0 2px var(--ring)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:13px;font-weight:500}
+.chip.on{background:var(--blue);color:#fff}
+.list{flex:1;overflow:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;text-align:left;width:100%;transition:.12s}
+.row:hover{background:var(--soft)}.row.on{background:var(--bsoft)}
+.av{width:44px;height:44px;border-radius:15px;background:var(--bsoft);color:var(--blue);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.row.on .av{background:var(--blue);color:#fff}
+.rt{flex:1;min-width:0}.rt b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{color:var(--mute);font-size:13px}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.t-pos,.t-new{background:var(--bsoft);color:var(--blue)}.t-neg{background:var(--rsoft);color:var(--red)}.t-neu{background:var(--soft);color:var(--ink)}.t-nr{background:var(--soft);color:var(--mute)}.t-due{background:var(--asoft);color:var(--amber)}
+.row .pill{background:var(--soft)}.row.on .pill{background:#fff}
+.detail{overflow:auto;padding:22px 24px 36px}
+.empty{margin:auto;text-align:center;color:var(--mute);padding:40px;max-width:360px}
+.empty b{display:block;font-size:20px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.hero{background:var(--blue);color:#fff;border-radius:24px;padding:28px}
+.hh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.hero h2{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.hr{display:flex;gap:8px;align-items:center}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta span{background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:13px}
+.star{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:600;font-size:13px}.star.on{background:#fff;color:var(--blue)}
+.phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.num{font-size:40px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:8px}
+.notice{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500}
+.sec{margin-top:32px}.sec h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}.sec>p{color:var(--mute);margin-bottom:6px}
+.sec h4{font-size:14px;font-weight:600;color:var(--mute);margin:18px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.tile{background:var(--soft);border-radius:18px;padding:15px 15px 14px;text-align:left;transition:.15s}
+.tile:hover{background:var(--bsoft);transform:translateY(-1px)}
+.tile b{display:block;font-weight:600;font-size:15px;padding-left:16px;position:relative}
+.tile b:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.tile.pos b:before{background:var(--blue)}.tile.neg b:before{background:var(--red)}
+.tile small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;line-height:1.3}
+.tile.sel{background:var(--blue);color:#fff;transform:none}.tile.sel small{color:rgba(255,255,255,.8)}.tile.sel b:before{background:var(--lime)}
+.composer{background:var(--soft);border-radius:22px;padding:18px;margin-top:16px}
+.composer .ct{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.composer .ct b{font-size:17px;font-weight:600}.composer .ct span{color:var(--mute)}
+.composer .ct button{margin-left:auto;color:var(--mute);font-weight:500}
+textarea{width:100%;min-height:96px;resize:vertical;background:var(--card);border:0;border-radius:14px;padding:13px 14px;outline:none}
+.cr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.cr label{color:var(--mute);font-size:13px}
+.cr input[type=date]{background:var(--card);border:0;border-radius:10px;padding:8px 10px;margin-left:6px}
+.mini{background:var(--card);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:500}.mini:hover{background:var(--bsoft);color:var(--blue)}
+.cr .sp{margin-left:auto}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.log{display:flex;gap:14px;padding:14px 16px;background:var(--soft);border-radius:18px;margin-bottom:8px}
+.log .d{flex:1;min-width:0}.log .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.log time{color:var(--mute);font-size:13px}
+.log p{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}.log button{color:var(--mute);font-size:13px;align-self:flex-start}.log button:hover{color:var(--red)}
+.foot{display:flex;gap:8px;margin-top:34px;flex-wrap:wrap}
+.scroll{flex:1;overflow:auto;padding:0 4px 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--sh)}
+.kpi:first-child{background:var(--blue);color:#fff}.kpi:first-child small{color:rgba(255,255,255,.75)}
+.kpi b{display:block;font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1}.kpi span{display:block;margin-top:10px;font-weight:500}.kpi small{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-top:12px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+.br{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;margin-bottom:10px;font-size:14px}
+.br .tr{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.br .fi{height:100%;background:var(--blue);border-radius:99px;min-width:2px}
+.br i{font-style:normal;font-weight:600;text-align:right}.br span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.days{display:flex;gap:10px;align-items:flex-end;height:170px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:13px;color:var(--mute)}
+.day .st{width:100%;max-width:44px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px;overflow:hidden;min-height:4px}
+.day .a{background:var(--blue)}.day .b{background:var(--bsoft)}
+.dur{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;width:100%;text-align:left}.dur:hover{background:var(--soft)}.dur b{flex:1;font-weight:600}
+.imp{max-width:720px;display:flex;flex-direction:column;gap:12px}
+.drop{background:var(--soft);border-radius:22px;padding:44px 20px;text-align:center;color:var(--mute);cursor:pointer;transition:.15s;display:block}
+.drop:hover,.drop.dg{background:var(--bsoft);color:var(--blue)}.drop b{display:block;color:var(--ink);font-size:18px;font-weight:600;margin-bottom:4px}.drop input{display:none}
+.card p{color:var(--mute);margin-bottom:14px}
+dialog{border:0;border-radius:28px;padding:28px;background:var(--card);color:var(--ink);width:min(480px,92vw);margin:auto}
+dialog::backdrop{background:rgba(15,13,46,.55)}dialog h3{font-size:22px;font-weight:600;margin-bottom:16px}dialog .in{margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.back{display:none}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg)}
+.login.off{display:none}
+.lside{background:var(--blue);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;margin:14px 0 14px 14px;border-radius:32px}
+.lside img{width:200px}.lside h2{font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:420px}.lside p{margin-top:14px;color:rgba(255,255,255,.78);max-width:380px;font-size:17px}
+.lform{display:grid;place-items:center;padding:24px}
+.lbox{background:var(--card);border-radius:32px;padding:42px;width:min(440px,100%);box-shadow:var(--sh)}
+.lbox h1{font-size:32px;margin-bottom:6px}.lbox>p{color:var(--mute);margin-bottom:26px}
+.lbox label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:14px}.lbox label .in{margin-top:6px;color:var(--ink);font-weight:500}
+.pw{position:relative}.pw .in{padding-right:70px}.pw button{position:absolute;right:8px;bottom:6px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--blue)}.pw button:hover{background:var(--bsoft)}
+.err{color:var(--red);font-weight:500;min-height:22px;margin-bottom:6px}
+.wide{width:100%;padding:15px;font-size:16px}
+.user{display:flex;gap:12px;align-items:center;padding:14px 8px 0}
+.uav{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:600}
+.ut b{display:block;font-weight:600;line-height:1.2}.ut button{color:rgba(255,255,255,.7);font-size:13px}.ut button:hover{color:#fff}
+@media (max-width:860px){
+.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lside{margin:10px 10px 0;padding:26px;border-radius:26px}.lside img{width:150px}.lside .lt{display:none}.lbox{padding:30px}
+.app{grid-template-columns:1fr;grid-template-rows:1fr auto}
+.rail{order:2;margin:0 10px 10px;flex-direction:row;padding:8px;border-radius:24px;gap:4px}.brand,.snap,.user{display:none}
+.nav{flex:1;flex-direction:column;gap:3px;padding:8px;font-size:12px;align-items:center;justify-content:center}
+.main{padding:10px 10px 0}.split{grid-template-columns:1fr}.split .detail-p{display:none}.split.sd .list-p{display:none}.split.sd .detail-p{display:flex}
+.back{display:inline-block;margin-bottom:14px;color:var(--blue);font-weight:600}
+.detail{padding:16px 14px 30px}.num{font-size:30px}.hero{padding:22px}.g2{grid-template-columns:1fr}.br{grid-template-columns:96px 1fr 40px}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+<div class="lside"><img id="lg" alt="Mavixa"><div class="lt"><h2>Every call, tracked.</h2><p>Log outcomes, follow ups and notes in one calm place.</p></div></div>
+<div class="lform"><div class="lbox"><h1>Welcome back</h1><p>Sign in to your Mavixa dialer.</p>
+<label>Username<input class="in" id="lu" value="Azan Ali" autocomplete="username"></label>
+<label>Password<div class="pw"><input class="in" id="lp" type="password" value="Azan@Mavixa26" autocomplete="current-password"><button type="button" id="lt" onclick="togglePw()">Show</button></div></label>
+<div class="err" id="lerr"></div>
+<button class="btn p wide" onclick="signIn()">Sign in</button></div></div></div>
+<div class="app">
+<aside class="rail">
+<div class="brand"><img src="data:image/png;base64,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" alt="Mavixa"></div>
+<button class="nav on" id="n-leads" onclick="go('leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leads</button>
+<button class="nav" id="n-stats" onclick="go('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+<button class="nav" id="n-data" onclick="go('data')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Import</button>
+<div class="snap" id="snap"></div>
+<div class="user"><div class="uav">AA</div><div class="ut"><b>Azan Ali</b><button onclick="signOut()">Sign out</button></div></div>
+</aside>
+<main class="main">
+<section class="view on" id="v-leads" style="flex-direction:column">
+<div class="top"><h1>Leads</h1><button class="btn p" onclick="openAdd()">Add lead</button></div>
+<div class="split" id="split">
+<div class="panel list-p"><div class="tools"><input class="field" id="q" placeholder="Search by name, number or city" oninput="renderList()"><div class="chips" id="chips"></div></div><div class="list" id="list"></div></div>
+<div class="panel detail-p"><div class="detail" id="detail" style="flex:1"></div></div>
+</div></section>
+<section class="view" id="v-stats" style="flex-direction:column"><div class="top"><h1>Analytics</h1></div><div class="scroll" id="stats"></div></section>
+<section class="view" id="v-data" style="flex-direction:column"><div class="top"><h1>Import and export</h1></div><div class="scroll"><div class="imp" id="imp"></div></div></section>
+</main>
+</div>
+<dialog id="dlg"><h3>Add a lead</h3>
+<input class="in" id="a-company" placeholder="Company name"><input class="in" id="a-phone" placeholder="Phone number" inputmode="tel"><input class="in" id="a-contact" placeholder="Contact name (optional)">
+<div class="g2"><input class="in" id="a-city" placeholder="City"><input class="in" id="a-segment" placeholder="Segment"></div>
+<div class="g2"><input class="in" id="a-team" placeholder="Team size"><input class="in" id="a-site" placeholder="Website"></div>
+<div class="cr" style="justify-content:flex-end"><button class="btn" onclick="dlg.close()">Cancel</button><button class="btn p" style="margin-left:0" onclick="addLead()">Save lead</button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='mavixa_dialer_v3',$=id=>document.getElementById(id);
+const OUT=[
+{id:'noanswer',l:'No answer',h:'Rang out',g:'nr'},{id:'busy',l:'Busy',h:'Line was engaged',g:'nr'},
+{id:'voicemail',l:'Voicemail',h:'Left a message or heard a recording',g:'nr'},{id:'blocked',l:'Blocked',h:'Reception stopped the call',g:'nr'},
+{id:'nohear',l:'Could not hear',h:'Bad line, nobody could hear',g:'nr'},{id:'wrong',l:'Wrong number',h:'Number not found',g:'nr'},{id:'failed',l:'Call failed',h:'Did not connect',g:'nr'},
+{id:'hangup',l:'Hung up',h:'Ended during the opener',g:'c',t:'neg'},{id:'nothanks',l:'Not interested',h:'Said no thanks straight away',g:'c',t:'neg'},
+{id:'brief',l:'Brief chat',h:'Short and polite, no real talk',g:'c',t:'neu'},{id:'convo',l:'Proper conversation',h:'Talked it through properly',g:'c',t:'pos'},
+{id:'nodm',l:'Not the decision maker',h:'Asked to ring someone else',g:'c',t:'neu'},{id:'later',l:'Call back later',h:'Asked us to ring another time',g:'c',t:'neu'},
+{id:'sendinfo',l:'Send details',h:'Asked for info by email',g:'c',t:'pos'},{id:'interested',l:'Interested',h:'Wants to know more',g:'c',t:'pos'},
+{id:'meeting',l:'Meeting booked',h:'Agreed to a call or meeting',g:'c',t:'pos'},{id:'dnc',l:'Do not call',h:'Asked to be removed',g:'c',t:'neg'},
+{id:'inbound',l:'They called us back',h:'Returned our missed call',g:'in',t:'pos'}];
+const O=Object.fromEntries(OUT.map(o=>[o.id,o]));
+const GR=[['nr','Did not connect'],['c','Picked up'],['in','Inbound']];
+const FILT=[['all','All'],['fresh','Fresh'],['fu','Follow up'],['star','Starred'],['pick','Picked up'],['nr','Not reached'],['dnc','Do not call']];
+let leads=[],sel=null,filt='all',draft={o:null,note:'',fu:''},delArm=null;
+function seed(){const t=(o,n,d)=>({id:'c'+Math.random().toString(36).slice(2,9),o,note:n,t:Date.now()-d*864e5});
+return[{company:'Northbound Studio',phone:'02079460101',contact:'Amira Khan',role:'Founder',city:'London',segment:'Branding studio',team:'2-10',website:'https://example.com',notes:'Test lead, nothing called yet.',calls:[]},
+{company:'Paper Lantern Creative',phone:'01614960102',contact:'',role:'',city:'Manchester',segment:'Design agency',team:'11-50',website:'',notes:'',calls:[t('noanswer','Rang out twice.',2),t('interested','Asked for a quick overview of pricing.',1)],fu:new Date(Date.now()+864e5).toLocaleDateString('en-CA')},
+{company:'Fieldwork Agency',phone:'01174960103',contact:'',role:'',city:'Bristol',segment:'Marketing agency',team:'2-10',website:'',notes:'',calls:[t('voicemail','Left a short message.',1)]}].map((l,i)=>({id:'l'+i+Date.now(),dnc:false,fu:'',...l}))}
+function load(){try{const s=localStorage.getItem(KEY);leads=s?JSON.parse(s):seed();if(!s)save()}catch(e){leads=seed()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(leads))}catch(e){}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const last=l=>l.calls[l.calls.length-1];
+const fmtD=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtT=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' at '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+const due=l=>l.fu&&!l.dnc&&l.fu<=today();
+function state(l){if(l.dnc)return{l:'Do not call',c:'t-neg'};if(!l.calls.length)return{l:'Fresh',c:'t-new'};const o=O[last(l).o];return{l:o.l,c:o.g==='nr'?'t-nr':'t-'+(o.t||'neu')}}
+function inFilter(l){const s=l.calls.length?O[last(l).o]:null;
+if(filt==='fresh')return!l.calls.length&&!l.dnc;if(filt==='fu')return!!l.fu&&!l.dnc;if(filt==='star')return!!l.hot;if(filt==='dnc')return l.dnc;
+if(filt==='pick')return l.calls.some(c=>O[c.o].g==='c');if(filt==='nr')return s&&s.g==='nr'&&!l.dnc;return true}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function go(v){['leads','stats','data'].forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('n-'+x).classList.toggle('on',x===v)});if(v==='stats')renderStats();if(v==='data')renderData()}
+function renderChips(){$('chips').innerHTML=FILT.map(([k,n])=>{const c=leads.filter(l=>{const f=filt;filt=k;const r=inFilter(l);filt=f;return r}).length;return`<button class="chip ${k===filt?'on':''}" onclick="setF('${k}')">${n} ${c}</button>`}).join('')}
+function setF(k){filt=k;renderList()}
+function renderList(){renderChips();const q=$('q').value.toLowerCase().trim();
+const a=leads.filter(l=>inFilter(l)&&(!q||(l.company+l.phone+l.city+l.contact+l.segment).toLowerCase().includes(q))).sort((x,y)=>due(y)-due(x));
+$('list').innerHTML=a.length?a.map(l=>{const s=state(l);return`<button class="row ${l.id===sel?'on':''}" onclick="pick('${l.id}')"><div class="av">${esc((l.company||'?')[0].toUpperCase())}</div><div class="rt"><b>${l.hot?'★ ':''}${esc(l.company)}</b><small>${esc(l.phone)}${l.city?'  '+esc(l.city):''}</small></div>${due(l)?'<span class="pill t-due">Due</span>':`<span class="pill ${s.c}">${esc(s.l)}</span>`}</button>`}).join(''):`<div class="empty"><b>${leads.length?'No matches':'No leads yet'}</b>${leads.length?'Try another filter or search.':'Add one by hand or import a CSV.'}</div>`;
+renderSnap()}
+let goal=+(function(){try{return localStorage.getItem('mavixa_goal')}catch(e){}})()||50,callT=null;
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function setGoal(v){goal=Math.max(1,+v||50);try{localStorage.setItem('mavixa_goal',goal)}catch(e){}renderSnap()}
+function renderSnap(){const d=today();let n=0,r=0;leads.forEach(l=>l.calls.forEach(c=>{if(new Date(c.t).toLocaleDateString('en-CA')===d&&O[c.o].g!=='in'){n++;if(O[c.o].g==='c')r++}}));
+const p=Math.min(1,n/goal)*213.6;
+$('snap').innerHTML=`<div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--lime)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${p} 214" transform="rotate(-90 40 40)"/></svg><b>${n}</b></div><div class="tx"><b>${r}</b> picked up today<br>Goal<input type="number" min="1" value="${goal}" onchange="setGoal(this.value)"></div>`}
+function pick(id){sel=id;draft={o:null,note:'',fu:''};delArm=null;$('split').classList.add('sd');renderList();renderDetail()}
+function back(){$('split').classList.remove('sd')}
+function cur(){return leads.find(l=>l.id===sel)}
+function renderDetail(){const l=cur(),el=$('detail');
+if(!l){el.innerHTML='<div class="empty"><b>Pick a lead</b>Choose someone from the list to dial and log the call.</div>';return}
+const tile=o=>`<button class="tile ${o.t||''} ${draft.o===o.id?'sel':''}" onclick="choose('${o.id}')"><b>${o.l}</b><small>${o.h}</small></button>`;
+const d=draft.o?O[draft.o]:null;
+el.innerHTML=`<button class="back" onclick="back()">Back to leads</button>
+<div class="hero"><div class="hh"><div><h2>${esc(l.company)}</h2><div class="meta">${[l.segment,l.city,l.team&&l.team+' people'].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="hr"><span class="pill ${state(l).c}">${esc(state(l).l)}</span><button class="star ${l.hot?'on':''}" onclick="toggleHot()">${l.hot?'Starred':'Star'}</button></div></div>
+<div class="phone"><span class="num">${esc(l.phone)}</span><a class="btn dial" href="tel:${esc(l.phone.replace(/\s/g,''))}" onclick="startCall()">Dial now</a><button class="btn ghost" onclick="copyNum()">Copy</button>${/^https?:\/\//.test(l.website)?`<a class="btn ghost" href="${esc(l.website)}" target="_blank" rel="noopener">Website</a>`:''}</div></div>
+${l.dnc?'<div class="notice t-neg">This lead asked not to be called.</div>':''}${due(l)?`<div class="notice t-due">Follow up was due ${fmtD(l.fu)}.</div>`:l.fu&&!l.dnc?`<div class="notice t-neu">Follow up planned for ${fmtD(l.fu)}.</div>`:''}
+<div class="g2" style="margin-top:16px"><input class="in" placeholder="Contact name" value="${esc(l.contact)}" onchange="setF2('contact',this.value)"><input class="in" placeholder="Their role" value="${esc(l.role)}" onchange="setF2('role',this.value)"></div>
+<div class="sec"><h3>How did the call go?</h3><p>Pick the outcome that fits best.</p>
+${GR.map(([g,t])=>`<h4>${t}</h4><div class="tiles">${OUT.filter(o=>o.g===g).map(tile).join('')}</div>`).join('')}
+${d?`<div class="composer"><div class="ct"><span>Logging</span><b>${d.l}</b>${draft.dur?`<span>after ${mmss(draft.dur)} on the call</span>`:''}<button onclick="draft={o:null,note:'',fu:''};renderDetail()">Cancel</button></div>
+<textarea id="note" placeholder="What did they say? Anything worth remembering" oninput="draft.note=this.value">${esc(draft.note)}</textarea>
+<div class="cr"><label>Follow up on<input type="date" id="fu" value="${draft.fu}" onchange="draft.fu=this.value"></label><button class="mini" onclick="fuIn(1)">Tomorrow</button><button class="mini" onclick="fuIn(3)">In 3 days</button><button class="mini" onclick="fuIn(7)">Next week</button><button class="btn sp" onclick="saveCall()">Save call</button><button class="btn p" onclick="saveCall(true)">Save and next lead</button></div></div>`:''}</div>
+<div class="sec"><h3>Call history</h3>${l.calls.length?[...l.calls].reverse().map((c,i)=>{const o=O[c.o];return`<div class="log"><div class="d"><div class="h"><span class="pill ${o.g==='nr'?'t-nr':'t-'+(o.t||'neu')}">${o.l}</span><time>${fmtT(c.t)}${c.d?' for '+mmss(c.d):''}</time></div>${c.note?`<p>${esc(c.note)}</p>`:''}</div><button onclick="rmCall('${c.id}')">Remove</button></div>`}).join(''):'<p>No calls logged yet.</p>'}</div>
+<div class="sec"><h3>Lead notes</h3><p>General notes about this company.</p><textarea style="background:var(--soft)" placeholder="Write anything useful here" onchange="setF2('notes',this.value);toast('Notes saved')">${esc(l.notes)}</textarea></div>
+<div class="foot">${l.dnc?'<button class="btn" onclick="undoDnc()">Remove do not call flag</button>':''}<button class="btn danger" onclick="delLead()">${delArm===l.id?'Tap again to delete this lead':'Delete lead'}</button></div>`}
+function setF2(k,v){const l=cur();l[k]=v.trim?v.trim():v;save();renderList()}
+function copyNum(){try{navigator.clipboard.writeText(cur().phone).then(()=>toast('Number copied'),()=>toast('Copy not allowed here'))}catch(e){toast('Copy not allowed here')}}
+function choose(o){draft.o=o;if(callT&&callT.id===sel&&!draft.dur&&Date.now()-callT.t<72e5)draft.dur=Math.round((Date.now()-callT.t)/1000);renderDetail();const n=$('note');if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function fuIn(n){const d=new Date();d.setDate(d.getDate()+n);draft.fu=d.toLocaleDateString('en-CA');$('fu').value=draft.fu}
+function startCall(){callT={id:sel,t:Date.now()};toast('Call timer started')}
+function toggleHot(){const l=cur();l.hot=!l.hot;save();renderList();renderDetail()}
+function nextId(){const i=leads.findIndex(x=>x.id===sel),q=leads.filter(x=>!x.dnc&&x.id!==sel&&(!x.calls.length||due(x)));return(q.find(x=>leads.indexOf(x)>i)||q[0]||{}).id}
+function saveCall(next){const l=cur();if(!draft.o)return;const nx=next?nextId():null;l.calls.push({id:'c'+Date.now().toString(36),o:draft.o,note:draft.note.trim(),t:Date.now(),d:draft.dur||0});callT=null;if(draft.o==='dnc')l.dnc=true;l.fu=draft.fu||'';draft={o:null,note:'',fu:''};save();if(nx){pick(nx)}else{renderList();renderDetail()}toast(next&&!nx?'Call saved. No more fresh leads':'Call saved')}
+function rmCall(id){const l=cur();l.calls=l.calls.filter(c=>c.id!==id);l.dnc=l.calls.some(c=>c.o==='dnc');save();renderList();renderDetail();toast('Call removed')}
+function undoDnc(){const l=cur();l.dnc=false;l.calls=l.calls.filter(c=>c.o!=='dnc');save();renderList();renderDetail()}
+function delLead(){if(delArm!==sel){delArm=sel;renderDetail();return}leads=leads.filter(l=>l.id!==sel);sel=null;delArm=null;save();back();renderList();renderDetail();toast('Lead deleted')}
+function openAdd(){['company','phone','contact','city','segment','team','site'].forEach(k=>$('a-'+k).value='');$('dlg').showModal()}
+function mk(o){return{id:'l'+Math.random().toString(36).slice(2,9)+Date.now(),company:'',phone:'',contact:'',role:'',city:'',segment:'',team:'',website:'',notes:'',dnc:false,fu:'',calls:[],...o}}
+function addLead(){const c=$('a-company').value.trim(),p=$('a-phone').value.trim();if(!c||!p){toast('Company and phone are needed');return}
+if(leads.some(l=>dg(l.phone)===dg(p))){toast('That number is already in your leads');return}
+const l=mk({company:c,phone:p,contact:$('a-contact').value.trim(),city:$('a-city').value.trim(),segment:$('a-segment').value.trim(),team:$('a-team').value.trim(),website:$('a-site').value.trim()});leads.unshift(l);save();$('dlg').close();renderList();pick(l.id);toast('Lead added')}
+const dg=s=>String(s).replace(/\D/g,'');
+function renderStats(){const all=[];leads.forEach(l=>l.calls.forEach(c=>all.push({...c,city:l.city||'Unknown'})));
+const out=all.filter(c=>O[c.o].g!=='in'),rc=out.filter(c=>O[c.o].g==='c'),cnt=ids=>out.filter(c=>ids.includes(c.o)).length;
+const conv=cnt(['convo','interested','meeting','sendinfo']),int=cnt(['interested','meeting','sendinfo']),mt=cnt(['meeting']);
+const ds=rc.filter(c=>c.d>0),avg=ds.length?mmss(Math.round(ds.reduce((a,c)=>a+c.d,0)/ds.length)):'0:00';
+const bk=[['Before 11',0,11],['11 to 1',11,13],['1 to 3',13,15],['3 to 5',15,17],['After 5',17,24]].map(([n,a,b])=>{const s=out.filter(c=>{const h=new Date(c.t).getHours();return h>=a&&h<b});return[n+' ('+s.length+')',s.length?Math.round(s.filter(c=>O[c.o].g==='c').length/s.length*100):0]});
+const pr=out.length?Math.round(rc.length/out.length*100):0,dueN=leads.filter(due);
+const kp=(n,t,s)=>`<div class="card kpi"><b>${n}</b><span>${t}</span><small>${s}</small></div>`;
+const bar=(n,v,m,x='')=>`<div class="br"><span>${n}</span><div class="tr"><div class="fi" style="width:${m?v/m*100:0}%"></div></div><i>${x||v}</i></div>`;
+const fun=[['Calls made',out.length],['Picked up',rc.length],['Real conversations',conv],['Interested',int],['Meetings booked',mt]];
+const oc=OUT.map(o=>[o.l,all.filter(c=>c.o===o.id).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{k:d.toLocaleDateString('en-CA'),n:d.toLocaleDateString('en-GB',{weekday:'short'})}});
+const dd=days.map(d=>{const a=out.filter(c=>new Date(c.t).toLocaleDateString('en-CA')===d.k);return{...d,t:a.length,r:a.filter(c=>O[c.o].g==='c').length}}),mx=Math.max(1,...dd.map(d=>d.t));
+const ct={};out.forEach(c=>{(ct[c.city]=ct[c.city]||[0,0])[0]++;if(O[c.o].g==='c')ct[c.city][1]++});
+const cr=Object.entries(ct).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6);
+$('stats').innerHTML=`<div class="kpis">${kp(out.length,'Calls made',leads.length+' leads in total')}${kp(pr+'%','Pick up rate',rc.length+' of '+out.length+' calls')}${kp(conv,'Real conversations',int+' showed interest')}${kp(mt,'Meetings booked',all.length-out.length+' inbound calls received')}${kp(avg,'Average call length','on picked up calls')}</div>
+<div class="grid2"><div class="card"><h3>From dial to meeting</h3>${fun.map(f=>bar(f[0],f[1],fun[0][1])).join('')}</div>
+<div class="card"><h3>Last 7 days</h3><div class="days">${dd.map(d=>`<div class="day">${d.t||''}<div class="st" style="height:${d.t/mx*100}%"><div class="b" style="flex:${d.t-d.r}"></div><div class="a" style="flex:${d.r}"></div></div>${d.n}</div>`).join('')}</div></div>
+<div class="card"><h3>Outcomes</h3>${oc.length?oc.map(x=>bar(x[0],x[1],oc[0][1])).join(''):'<p>Log a call to see outcomes.</p>'}</div>
+<div class="card"><h3>Pick up rate by city</h3>${cr.length?cr.map(([c,v])=>bar(c,v[1],v[0],Math.round(v[1]/v[0]*100)+'%')).join(''):'<p>Nothing to show yet.</p>'}</div>
+<div class="card"><h3>Best time to call</h3>${bk.map(x=>bar(x[0],x[1],100,x[1]+'%')).join('')}</div>
+<div class="card"><h3>Follow ups due</h3>${dueN.length?dueN.map(l=>`<button class="dur" onclick="go('leads');pick('${l.id}')"><b>${esc(l.company)}</b><span class="pill t-due">${fmtD(l.fu)}</span></button>`).join(''):'<p>Nothing due right now.</p>'}</div></div>`}
+function renderData(){$('imp').innerHTML=`<div class="card"><h3>Import leads</h3><p>Upload a CSV with columns like company, phone, contact, role, city, segment, team, website and notes. Numbers already in your list are skipped.</p>
+<label class="drop" id="drop" ondragover="event.preventDefault();this.classList.add('dg')" ondragleave="this.classList.remove('dg')" ondrop="event.preventDefault();this.classList.remove('dg');readCsv(event.dataTransfer.files[0])"><b>Choose a CSV file</b>or drop it here<input type="file" accept=".csv,text/csv" onchange="readCsv(this.files[0]);this.value=''"></label></div>
+<div class="card"><h3>Export</h3><p>Download every lead with its status, notes and full call history.</p><div class="cr" style="margin:0"><button class="btn p" style="margin-left:0" onclick="exCsv()">Download CSV</button><button class="btn" onclick="exJson()">Download backup</button></div></div>
+<div class="card"><h3>Start fresh</h3><p>Remove every lead and call from this device.</p><button class="btn danger" id="wipe" onclick="wipe()">Delete all leads</button></div>`}
+let wArm=false;function wipe(){if(!wArm){wArm=true;$('wipe').textContent='Tap again to delete everything';return}leads=[];sel=null;wArm=false;save();renderData();renderList();renderDetail();toast('All leads deleted')}
+function parse(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==','){r.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';R.push(r);r=[]}else c+=h}if(c!==''||r.length){r.push(c);R.push(r)}return R.filter(x=>x.some(v=>v.trim()))}
+function readCsv(f){if(!f)return;const fr=new FileReader();fr.onload=()=>{const R=parse(String(fr.result).replace(/^\uFEFF/,''));if(R.length<2){toast('That file looks empty');return}
+const H=R[0].map(h=>h.trim().toLowerCase()),seen=new Set(leads.map(l=>dg(l.phone)));let add=0,skip=0;
+R.slice(1).forEach(r=>{const g=k=>(r[H.indexOf(k)]||'').trim(),p=g('phone');if(!p||!g('company')&&!g('name')){skip++;return}if(seen.has(dg(p))){skip++;return}seen.add(dg(p));
+leads.push(mk({company:g('company')||g('name'),phone:p,contact:g('contact'),role:g('role'),city:g('city'),segment:g('segment'),team:g('team'),website:g('website'),notes:g('notes'),dnc:['yes','true','1'].includes(g('do_not_call').toLowerCase())}));add++});
+save();renderList();toast(add+' added, '+skip+' skipped')};fr.readAsText(f)}
+async function dl(name,data){try{const d=await window.claude?.use('downloads');if(!d){toast('Downloads are not available in this view');return}await d.save({filename:name,data})}catch(e){if(!e||e.code!=='declined')toast('Could not save the file')}}
+function exCsv(){const H=['company','contact','role','phone','website','city','segment','team','status','calls','last_call','follow_up','do_not_call','notes','call_log'];
+const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const rows=leads.map(l=>[l.company,l.contact,l.role,l.phone,l.website,l.city,l.segment,l.team,state(l).l,l.calls.length,l.calls.length?new Date(last(l).t).toLocaleDateString('en-CA'):'',l.fu,l.dnc?'yes':'no',l.notes,l.calls.map(c=>new Date(c.t).toLocaleDateString('en-CA')+' '+O[c.o].l+(c.note?': '+c.note:'')).join('\n')].map(q).join(','));
+dl('mavixa-leads.csv',[H.join(','),...rows].join('\n'))}
+function exJson(){dl('mavixa-backup.json',JSON.stringify(leads,null,2))}
+load();renderList();renderDetail();
+$('lg').src=document.querySelector('.brand img').src;
+function togglePw(){const p=$('lp'),s=p.type==='password';p.type=s?'text':'password';$('lt').textContent=s?'Hide':'Show'}
+function signIn(){if($('lu').value.trim().toLowerCase()==='azan ali'&&$('lp').value==='Azan@Mavixa26'){try{sessionStorage.setItem('mavixa_in','1')}catch(e){}$('login').classList.add('off');$('lerr').textContent=''}else $('lerr').textContent='Those details do not match. Please try again.'}
+function signOut(){try{sessionStorage.removeItem('mavixa_in')}catch(e){}$('lu').value='Azan Ali';$('lp').value='Azan@Mavixa26';$('lp').type='password';$('lt').textContent='Show';$('login').classList.remove('off')}
+['lu','lp'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')signIn()}));
+try{if(sessionStorage.getItem('mavixa_in'))$('login').classList.add('off')}catch(e){}
+</script>
+</body>
+</html>
